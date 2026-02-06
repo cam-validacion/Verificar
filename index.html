@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Validación de documentos académicos electrónicos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#f4f4f4;
+}
+
+.contenedor{
+  max-width:420px;
+  margin:20px auto;
+  background:#fff;
+  border-radius:14px;
+  box-shadow:0 0 12px rgba(0,0,0,.15);
+  overflow:hidden;
+}
+
+/* ENCABEZADO */
+.encabezado img{
+  width:100%;
+  display:block;
+}
+
+/* CONTENIDO */
+.contenido{
+  padding:22px;
+}
+
+.titulo{
+  font-size:20px;
+  color:#444;
+}
+
+.subtitulo{
+  font-size:26px;
+  font-weight:bold;
+  margin:12px 0 24px;
+}
+
+/* CAMPOS */
+.label{
+  font-size:13px;
+  color:#777;
+}
+
+.campo{
+  border:2px solid #e3c98c;
+  border-radius:10px;
+  padding:12px;
+  margin:6px 0 16px;
+  font-size:16px;
+  background:#fff;
+}
+
+/* PALOMITA */
+.validacion{
+  text-align:center;
+  margin:25px 0 10px;
+}
+
+.check{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  border:6px solid #2fb34a;
+  margin:0 auto;
+  position:relative;
+}
+
+.check::after{
+  content:"";
+  position:absolute;
+  width:20px;
+  height:36px;
+  border-right:6px solid #2fb34a;
+  border-bottom:6px solid #2fb34a;
+  transform:rotate(45deg);
+  left:22px;
+  top:12px;
+}
+
+.valido{
+  margin-top:10px;
+  font-size:18px;
+  color:#2fb34a;
+  font-weight:bold;
+}
+
+/* PIE */
+.pie{
+  text-align:center;
+  padding:18px 12px 22px;
+  font-size:13px;
+  color:#666;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+  <!-- ENCABEZADO -->
+  <div class="encabezado">
+    <img src="https://i.imgur.com/Aqvkfbl.jpeg" alt="Encabezado">
+  </div>
+
+  <!-- CONTENIDO -->
+  <div class="contenido">
+
+    <div class="titulo">Sistema de Información y Gestión Educativa</div>
+    <div class="subtitulo">Validación de documentos académicos electrónicos</div>
+
+    <div class="label">NOMBRE</div>
+    <div class="campo" id="nombre">—</div>
+
+    <div class="label">CURP</div>
+    <div class="campo" id="curp">—</div>
+
+    <div class="label">DOCUMENTO</div>
+    <div class="campo">Diplomado en línea – 200 horas</div>
+
+    <div class="label">FECHA DE EMISIÓN</div>
+    <div class="campo" id="fecha"></div>
+
+    <!-- PALOMITA -->
+    <div class="validacion">
+      <div class="check"></div>
+      <div class="valido">DOCUMENTO VÁLIDO</div>
+    </div>
+
+  </div>
+
+  <!-- PIE -->
+  <div class="pie">
+    Sistema Electrónico Estatal del Estado de Chiapas<br>
+    Es una fuente de inteligencia anticorrupción para la consulta de información.
+  </div>
+
+</div>
+
+<script>
+/* ===== PARAMETROS ===== */
+const params = new URLSearchParams(window.location.search);
+
+document.getElementById("nombre").textContent =
+  (params.get("nombre") || "—").replace(/\+/g," ");
+
+document.getElementById("curp").textContent =
+  params.get("curp") || "—";
+
+/* ===== FECHA CONTROLADA POR RANGO ===== */
+const meses = [
+  "enero","febrero","marzo","abril","mayo","junio",
+  "julio","agosto","septiembre","octubre","noviembre","diciembre"
+];
+
+// RANGO DEL DIPLOMADO
+const fechaInicio = new Date(2026, 0, 9);   // 9 enero 2026
+const fechaFin    = new Date(2026, 1, 19);  // 19 febrero 2026
+
+let hoy = new Date();
+
+// FORZAR RANGO
+if (hoy < fechaInicio) {
+  hoy = fechaInicio;
+} else if (hoy > fechaFin) {
+  hoy = fechaFin;
+}
+
+// FORMATO FINAL
+const fechaFinal =
+  hoy.getDate() + " de " +
+  meses[hoy.getMonth()] + " de " +
+  hoy.getFullYear();
+
+document.getElementById("fecha").textContent = fechaFinal;
+</script>
+
+</body>
+</html>
